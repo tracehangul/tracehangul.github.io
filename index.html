@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace My First HANGUL! — Listen</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+         background:#fffcf5; color:#3c3228; padding:20px 16px 40px; }
+  header { text-align:center; margin:8px 0 20px; }
+  h1 { font-size:30px; margin:0 0 6px; }
+  header p { margin:0; font-size:17px; color:#6e5f50; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:640px; margin:0 auto; }
+  @media (min-width:560px) { .grid { grid-template-columns:repeat(3,1fr); } }
+  .card { position:relative; border:none; border-radius:22px; background:var(--c);
+           padding:18px 10px 16px; cursor:pointer; display:flex; flex-direction:column;
+           align-items:center; gap:2px; box-shadow:0 3px 0 rgba(0,0,0,.12);
+           transition:transform .08s; font:inherit; color:inherit; }
+  .card:active { transform:scale(.96); }
+  .card.playing { outline:4px solid #e74c3c; outline-offset:-4px; }
+  .letter { font-size:56px; font-weight:800; line-height:1.1; }
+  .name { font-size:20px; font-weight:700; }
+  .word { font-size:24px; font-weight:700; margin-top:4px; }
+  .en { font-size:15px; color:#5a4c3c; }
+  .play { position:absolute; top:10px; right:12px; font-size:16px; opacity:.55; }
+  footer { text-align:center; margin-top:26px; font-size:14px; color:#8a7a68; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trace My First HANGUL!</h1>
+  <p>Tap a letter to hear it 🔊</p>
+</header>
+<main class="grid">
+    <button class="card" style="--c:#ffd166" data-src="clips/letter-01.mp3" aria-label="Play gee-yuk, 강아지">
+      <span class="letter">ㄱ</span>
+      <span class="name">gee-yuk</span>
+      <span class="word">강아지</span>
+      <span class="en">gahng-ah-jee · puppy</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#a8dadc" data-src="clips/letter-02.mp3" aria-label="Play nee-uhn, 나비">
+      <span class="letter">ㄴ</span>
+      <span class="name">nee-uhn</span>
+      <span class="word">나비</span>
+      <span class="en">nah-bee · butterfly</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffb7b2" data-src="clips/letter-03.mp3" aria-label="Play dee-guht, 달">
+      <span class="letter">ㄷ</span>
+      <span class="name">dee-guht</span>
+      <span class="word">달</span>
+      <span class="en">dahl · moon</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#b5ead7" data-src="clips/letter-04.mp3" aria-label="Play ree-uhl, 로봇">
+      <span class="letter">ㄹ</span>
+      <span class="name">ree-uhl</span>
+      <span class="word">로봇</span>
+      <span class="en">roh-boht · robot</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#c7ceea" data-src="clips/letter-05.mp3" aria-label="Play mee-uhm, 모자">
+      <span class="letter">ㅁ</span>
+      <span class="name">mee-uhm</span>
+      <span class="word">모자</span>
+      <span class="en">moh-jah · hat</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffdab9" data-src="clips/letter-06.mp3" aria-label="Play bee-uhp, 바나나">
+      <span class="letter">ㅂ</span>
+      <span class="name">bee-uhp</span>
+      <span class="word">바나나</span>
+      <span class="en">bah-nah-nah · banana</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffd166" data-src="clips/letter-07.mp3" aria-label="Play shee-oht, 사과">
+      <span class="letter">ㅅ</span>
+      <span class="name">shee-oht</span>
+      <span class="word">사과</span>
+      <span class="en">sah-gwah · apple</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#a8dadc" data-src="clips/letter-08.mp3" aria-label="Play ee-uhng, 오리">
+      <span class="letter">ㅇ</span>
+      <span class="name">ee-uhng</span>
+      <span class="word">오리</span>
+      <span class="en">oh-ree · duck</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffb7b2" data-src="clips/letter-09.mp3" aria-label="Play jee-uht, 자동차">
+      <span class="letter">ㅈ</span>
+      <span class="name">jee-uht</span>
+      <span class="word">자동차</span>
+      <span class="en">jah-dong-chah · car</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#b5ead7" data-src="clips/letter-10.mp3" aria-label="Play chee-uht, 치즈">
+      <span class="letter">ㅊ</span>
+      <span class="name">chee-uht</span>
+      <span class="word">치즈</span>
+      <span class="en">chee-jeu · cheese</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#c7ceea" data-src="clips/letter-11.mp3" aria-label="Play kee-uhk, 코끼리">
+      <span class="letter">ㅋ</span>
+      <span class="name">kee-uhk</span>
+      <span class="word">코끼리</span>
+      <span class="en">koh-kkee-ree · elephant</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffdab9" data-src="clips/letter-12.mp3" aria-label="Play tee-uht, 토끼">
+      <span class="letter">ㅌ</span>
+      <span class="name">tee-uht</span>
+      <span class="word">토끼</span>
+      <span class="en">toh-kkee · rabbit</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffd166" data-src="clips/letter-13.mp3" aria-label="Play pee-uhp, 포도">
+      <span class="letter">ㅍ</span>
+      <span class="name">pee-uhp</span>
+      <span class="word">포도</span>
+      <span class="en">poh-doh · grapes</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#a8dadc" data-src="clips/letter-14.mp3" aria-label="Play hee-uht, 호랑이">
+      <span class="letter">ㅎ</span>
+      <span class="name">hee-uht</span>
+      <span class="word">호랑이</span>
+      <span class="en">hoh-rahng-ee · tiger</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffb7b2" data-src="clips/letter-15.mp3" aria-label="Play ah, 아기">
+      <span class="letter">ㅏ</span>
+      <span class="name">ah</span>
+      <span class="word">아기</span>
+      <span class="en">ah-gee · baby</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#b5ead7" data-src="clips/letter-16.mp3" aria-label="Play yah, 야구">
+      <span class="letter">ㅑ</span>
+      <span class="name">yah</span>
+      <span class="word">야구</span>
+      <span class="en">yah-goo · baseball</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#c7ceea" data-src="clips/letter-17.mp3" aria-label="Play uh, 엄마">
+      <span class="letter">ㅓ</span>
+      <span class="name">uh</span>
+      <span class="word">엄마</span>
+      <span class="en">uhm-mah · mom</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffdab9" data-src="clips/letter-18.mp3" aria-label="Play yuh, 여우">
+      <span class="letter">ㅕ</span>
+      <span class="name">yuh</span>
+      <span class="word">여우</span>
+      <span class="en">yuh-oo · fox</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffd166" data-src="clips/letter-19.mp3" aria-label="Play oh, 오이">
+      <span class="letter">ㅗ</span>
+      <span class="name">oh</span>
+      <span class="word">오이</span>
+      <span class="en">oh-ee · cucumber</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#a8dadc" data-src="clips/letter-20.mp3" aria-label="Play yoh, 요요">
+      <span class="letter">ㅛ</span>
+      <span class="name">yoh</span>
+      <span class="word">요요</span>
+      <span class="en">yoh-yoh · yo-yo</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffb7b2" data-src="clips/letter-21.mp3" aria-label="Play oo, 우유">
+      <span class="letter">ㅜ</span>
+      <span class="name">oo</span>
+      <span class="word">우유</span>
+      <span class="en">oo-yoo · milk</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#b5ead7" data-src="clips/letter-22.mp3" aria-label="Play yoo, 유리">
+      <span class="letter">ㅠ</span>
+      <span class="name">yoo</span>
+      <span class="word">유리</span>
+      <span class="en">yoo-ree · glass</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#c7ceea" data-src="clips/letter-23.mp3" aria-label="Play eu, 음악">
+      <span class="letter">ㅡ</span>
+      <span class="name">eu</span>
+      <span class="word">음악</span>
+      <span class="en">eu-mahk · music</span>
+      <span class="play">▶</span>
+    </button>
+    <button class="card" style="--c:#ffdab9" data-src="clips/letter-24.mp3" aria-label="Play ee, 비">
+      <span class="letter">ㅣ</span>
+      <span class="name">ee</span>
+      <span class="word">비</span>
+      <span class="en">bee · rain</span>
+      <span class="play">▶</span>
+    </button>
+</main>
+<footer>Easy-to-Read Korean Sounds · QR Audio</footer>
+<script>
+  let current = null, currentBtn = null;
+  document.querySelectorAll('.card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (current) { current.pause(); current.currentTime = 0; }
+      if (currentBtn) currentBtn.classList.remove('playing');
+      const audio = new Audio(btn.dataset.src);
+      current = audio; currentBtn = btn;
+      btn.classList.add('playing');
+      audio.addEventListener('ended', () => btn.classList.remove('playing'));
+      audio.play();
+    });
+  });
+</script>
+</body>
+</html>
